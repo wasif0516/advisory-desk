@@ -1,0 +1,12 @@
+.env
+.Venv
+venv/
+chroma_data/
+dev.db
+.venv/
+__pycache__/
+.env
+dev.db
+chroma_data/
+.pytest_cache/
+.env.local

@@ -1,0 +1,51 @@
+# services:
+#   db:
+#     image: pgvector/pgvector:pg16
+#     container_name: advisory-desk-db
+#     restart: unless-stopped
+#     environment:
+#       POSTGRES_USER: advisory
+#       POSTGRES_PASSWORD: pg7861
+#       POSTGRES_DB: advisory_desk
+#     ports:
+#       - "5432:5432"
+#     volumes:
+#       - pgdata:/var/lib/postgresql/data
+
+# volumes:
+#   pgdata:
+
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: advisory
+      POSTGRES_PASSWORD: pg7861
+      POSTGRES_DB: advisory_desk
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U advisory -d advisory_desk"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://advisory:advisory_pass@db:5432/advisory_desk
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - chroma:/code/chroma_data
+
+volumes:
+  pgdata:
+  chroma:

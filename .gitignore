@@ -10,3 +10,5 @@ dev.db
 chroma_data/
 .pytest_cache/
 .env.local
+web/node_modules
+web/.env.local
